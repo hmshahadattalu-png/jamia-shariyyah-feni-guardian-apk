@@ -21,6 +21,19 @@ public final class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle state) {
         super.onCreate(state);
+        NotificationHelper.createChannel(this);
+        com.google.firebase.messaging.FirebaseMessaging.getInstance().subscribeToTopic("madrasa_announcements");
+        if (android.os.Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED && !getPreferences(MODE_PRIVATE).getBoolean("notificationPromptShown", false)) {
+            new android.app.AlertDialog.Builder(this)
+                .setTitle("মাদ্রাসার নোটিফিকেশন")
+                .setMessage("নতুন নোটিশ ফোনে পেতে নোটিফিকেশনের অনুমতি দিন।")
+                .setPositiveButton("অনুমতি দিন", (dialog, which) -> {
+                    getPreferences(MODE_PRIVATE).edit().putBoolean("notificationPromptShown", true).apply();
+                    if (android.os.Build.VERSION.SDK_INT >= 33) requestPermissions(new String[]{android.Manifest.permission.POST_NOTIFICATIONS}, 4103);
+                })
+                .setNegativeButton("এখন নয়", (dialog, which) -> getPreferences(MODE_PRIVATE).edit().putBoolean("notificationPromptShown", true).apply())
+                .show();
+        }
         webView = new WebView(this);
         webView.getSettings().setJavaScriptEnabled(true);
         webView.getSettings().setDomStorageEnabled(true);
@@ -90,3 +103,5 @@ public final class MainActivity extends Activity {
         else super.onBackPressed();
     }
 }
+
+
