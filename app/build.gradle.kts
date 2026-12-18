@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         applicationId = "com.jamiashariyyahfeni.parentapp"
-        minSdk = 23
+        minSdk = 24
         targetSdk = 35
         versionCode = appVersionCode
         versionName = appVersionName
