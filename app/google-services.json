@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "400035895585",
+    "project_id": "jamia-shariyyah-feni-guardian",
+    "storage_bucket": "jamia-shariyyah-feni-guardian.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:400035895585:android:a173bfe2955a7c98124660",
+        "android_client_info": {
+          "package_name": "com.jamiashariyyahfeni.parentapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDGGl0tNz1xDhFpEeW6PMKT9jfU909g4ZU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
