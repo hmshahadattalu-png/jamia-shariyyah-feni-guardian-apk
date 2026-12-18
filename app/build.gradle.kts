@@ -1,5 +1,6 @@
 plugins {
     id("com.android.application")
+    id("com.google.gms.google-services")
 }
 
 val releaseStore = System.getenv("ANDROID_KEYSTORE_PATH")
@@ -39,3 +40,11 @@ android {
         }
     }
 }
+
+
+dependencies {
+    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
+    implementation("com.google.firebase:firebase-messaging")
+}
+
+
