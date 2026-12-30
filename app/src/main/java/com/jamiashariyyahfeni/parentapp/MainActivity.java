@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.widget.LinearLayout;
 import android.webkit.CookieManager;
 import android.webkit.ValueCallback;
 import android.webkit.WebChromeClient;
@@ -75,7 +76,12 @@ public final class MainActivity extends Activity {
             }
         });
 
-        setContentView(webView);
+        LinearLayout screen = new LinearLayout(this);
+        screen.setOrientation(LinearLayout.VERTICAL);
+        screen.addView(webView, new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
+        setContentView(screen);
+        AppUpdateNotice.check(this, screen);
         if (state == null) webView.loadUrl(APP_URL);
         else webView.restoreState(state);
     }
